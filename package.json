@@ -1,0 +1,35 @@
+{
+  "name": "sqs-idempotent-consumer-replay",
+  "version": "0.1.0",
+  "description": "Idempotent SQS batch consumer in NestJS on Lambda, with a seeded at-least-once delivery replay against a naive consumer",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "replay": "tsx replay/replay.ts",
+    "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --selectProjects unit",
+    "test:infra": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --selectProjects infra",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@aws-lambda-powertools/batch": "2.37.0",
+    "@aws-lambda-powertools/idempotency": "2.37.0",
+    "@nestjs/common": "12.7.3",
+    "@nestjs/core": "12.7.3",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@jest/globals": "30.5.2",
+    "@types/aws-lambda": "8.10.165",
+    "@types/node": "22.20.8",
+    "aws-cdk-lib": "2.279.0",
+    "constructs": "10.8.1",
+    "jest": "30.5.2",
+    "ts-jest": "29.4.15",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3"
+  }
+}
